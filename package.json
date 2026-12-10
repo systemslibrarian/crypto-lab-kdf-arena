@@ -14,15 +14,15 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "chrome-launcher": "^1.2.3",
-    "lighthouse": "^13.6.0",
+    "lighthouse": "^13.7.0",
     "playwright": "^1.61.0",
     "typescript": "~7.0.2",
-    "vite": "^8.4.0",
+    "vite": "^8.4.1",
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@noble/hashes": "^2.4.0"
+    "@noble/hashes": "^2.5.0"
   }
 }
