@@ -154,3 +154,16 @@ npm run audit                     # build + axe + Lighthouse + SR-tree checks
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **HKDF.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand KDF specification for key material.
+- **PBKDF2.** K. Moriarty (editor), B. Kaliski, A. Rusch. PKCS #5: Password-Based Cryptography Specification Version 2.1. RFC 8018, 2017. [doi:10.17487/RFC8018](https://doi.org/10.17487/RFC8018). The password-based cryptography specification containing PBKDF2.
+- **scrypt.** C. Percival, S. Josefsson. The scrypt Password-Based Key Derivation Function. RFC 7914, 2016. [doi:10.17487/RFC7914](https://doi.org/10.17487/RFC7914). The published scrypt specification and test vectors.
+- **Argon2.** Alex Biryukov, Daniel Dinu, Dmitry Khovratovich, Simon Josefsson. Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications. RFC 9106, 2021. [doi:10.17487/RFC9106](https://doi.org/10.17487/RFC9106). The published Argon2 specification and recommended profiles.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
