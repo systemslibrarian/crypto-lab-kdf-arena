@@ -53,7 +53,7 @@
     "doi": "10.1007/978-3-662-48800-3_26",
     "catalogId": "EP2015-0227",
     "checkedUtc": "2026-12-23",
-    "note": "Cryptanalysis of memory-hard password-hashing functions by time–memory trade-offs, in which an attacker keeps less memory and pays in extra computation: the attacks that this lab's RAM-wall rig says it does not model."
+    "note": "Attacks three Password Hashing Competition finalists (Catena, yescrypt and Lyra2) with time–memory trade-offs that compute them in less memory than intended for a smaller time penalty than their designers meant: the kind of attack this lab's RAM-wall rig says it does not model."
   },
   {
     "label": "Unrecoverability of the stored record",
@@ -61,6 +61,6 @@
     "doi": "10.1007/978-3-032-38708-0_3",
     "catalogId": "CL2864",
     "checkedUtc": "2026-12-23",
-    "note": "The paper behind the record-design exercise, which illustrates its motivation: evaluation hardness alone does not establish password unrecoverability when a construction leaks information about its input. The exercise does not implement the paper's multi-instance bounds."
+    "note": "Studies how unrecoverable passwords remain when many stored records built on data-independent memory-hard functions (iMHFs) are compromised, a question the cost of one evaluation does not settle: the distinction this lab's record-design exercise shows with invented records, without implementing the paper's multi-instance bounds."
   }
 ]

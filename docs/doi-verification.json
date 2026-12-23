@@ -118,7 +118,7 @@
       "citation": "Joël Alwen, Binyi Chen, Krzysztof Pietrzak, Leonid Reyzin, Stefano Tessaro. Scrypt Is Maximally Memory-Hard. Advances in Cryptology – EUROCRYPT 2017, LNCS, Springer, 2017, pp. 33-62.",
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-319-56617-7_2",
-      "catalogIdentityStatus": "Title and first author match the Master Catalog row CL257, which is the ePrint 2016/989 version (catalog year 2016, no DOI); the DOI is the published EUROCRYPT 2017 chapter, and OpenAlex gives 2017. The venue follows the catalog's other rows from the same volume (10.1007/978-3-319-56617-7_*, Advances in Cryptology – EUROCRYPT 2017). OpenAlex has no abstract; the note keeps to the title. Bibliographic identity only."
+      "catalogIdentityStatus": "Title and first author match the Master Catalog row CL257, which is the ePrint 2016/989 version (catalog year 2016, no DOI); the DOI is the published EUROCRYPT 2017 chapter, and OpenAlex gives 2017. The venue follows the catalog's other rows from the same volume (10.1007/978-3-319-56617-7_*, Advances in Cryptology – EUROCRYPT 2017). OpenAlex has no abstract for the published chapter; the note keeps to the title. The ePrint 2016/989 version in OpenAlex (W3031509398) has a partial abstract that defines memory-hard functions as hash algorithms whose evaluation cost is dominated by memory cost. Bibliographic identity only."
     },
     {
       "catalogId": "EP2015-0227",
@@ -135,7 +135,7 @@
       "citation": "Alex Biryukov, Dmitry Khovratovich. Tradeoff Cryptanalysis of Memory-Hard Functions. Advances in Cryptology – ASIACRYPT 2015, LNCS, Springer, 2015, pp. 633-657.",
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-662-48800-3_26",
-      "catalogIdentityStatus": "DOI, title, year 2015 and first author match the Master Catalog row EP2015-0227 and OpenAlex on 2026-12-23. OpenAlex has no abstract; the note keeps to the title and the OpenAlex keywords (memory-hard functions, time-memory trade-off, password hashing). Bibliographic identity only."
+      "catalogIdentityStatus": "DOI, title, year 2015 and first author match the Master Catalog row EP2015-0227 and OpenAlex on 2026-12-23. The OpenAlex record of the published chapter has no abstract; the note follows the abstract of the ePrint 2015/227 version in OpenAlex (W3203773704, same title and authors): time-memory trade-offs against the Password Hashing Competition finalists Catena, yescrypt and Lyra2, which use less memory than intended for smaller penalties than designed. Bibliographic identity only."
     },
     {
       "catalogId": "CL2864",
@@ -154,7 +154,7 @@
       "citation": "Charles Dodd, Pooya Farshim, Siamak F. Shahandashti, Karl Southern. Multi-Instance Unrecoverability of iMHF-Based Password Hashing. Computer Security – ESORICS 2026, LNCS, Springer, 2026, pp. 44-64.",
       "checkedUtc": "2026-12-23",
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-032-38708-0_3",
-      "catalogIdentityStatus": "DOI, title, year 2026 and first author match the Master Catalog row CL2864 and OpenAlex on 2026-12-23 (OpenAlex writes the title 'Multi-instance' and the first author 'Charles John Dodd'). OpenAlex has no abstract; the note keeps to the title and to the lab's own record-design text, which already cites this paper's ePrint 2026/018. Bibliographic identity only."
+      "catalogIdentityStatus": "DOI, title, year 2026 and first author match the Master Catalog row CL2864 and OpenAlex on 2026-12-23 (OpenAlex writes the title 'Multi-instance' and the first author 'Charles John Dodd'). OpenAlex has no abstract for this paper. The note keeps to the title (multi-instance unrecoverability of iMHF-based password hashing) and to the lab's own record-design text, which already cites this paper's ePrint 2026/018; the first author's 2025 thesis abstract in OpenAlex (W7167983604) states the same question, that per-evaluation time-memory guarantees do not say how unrecoverable passwords remain once a password bank is compromised. Bibliographic identity only."
     }
   ]
 }
