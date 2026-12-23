@@ -1,0 +1,7 @@
+[
+  { "id": "kdf-chain", "title": "KDF Chain" },
+  { "id": "bcrypt-forge", "title": "Bcrypt Forge" },
+  { "id": "phantom-vault", "title": "Phantom Vault" },
+  { "id": "shadow-vault", "title": "Shadow Vault" },
+  { "id": "mac-race", "title": "MAC Race" }
+]

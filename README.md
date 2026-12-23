@@ -77,14 +77,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-kdf-chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) — sibling KDF demo with a decision tree, derivation chains, and an attacker-cost model.
-- [crypto-lab-bcrypt-forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/) — bcrypt cost-factor tuning, the other major password-hashing family.
-- [crypto-lab-phantom-vault](https://systemslibrarian.github.io/crypto-lab-phantom-vault/) — PBKDF2-SHA-256 key stretching with HMAC-DRBG in a vault context.
-- [crypto-lab-shadow-vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/) — Argon2id plus ChaCha20-Poly1305 for file encryption.
-- [crypto-lab-mac-race](https://systemslibrarian.github.io/crypto-lab-mac-race/) — HMAC and other MACs, the PRF underneath these KDFs.
-
 ## Accessibility & Testing
 
 **Crypto correctness.** `npm test` runs a [Vitest](https://vitest.dev) suite
@@ -149,21 +141,39 @@ npm run test:a11y                 # WCAG A/AA gate alone (axe-core, both themes)
 npm run audit                     # build + axe + Lighthouse + SR-tree checks
 ```
 
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **HKDF.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand KDF specification for key material.
+- **PBKDF2.** K. Moriarty (editor), B. Kaliski, A. Rusch. PKCS #5: Password-Based Cryptography Specification Version 2.1. RFC 8018, 2017. [doi:10.17487/RFC8018](https://doi.org/10.17487/RFC8018). The password-based cryptography specification containing PBKDF2.
+- **PBKDF2 against GPU and FPGA guessing.** Markus Dürmuth, Tim Güneysu, Markus Kasper, Christof Paar, Tolga Yalçın, Ralf Zimmermann. Evaluation of Standardized Password-Based Key Derivation against Parallel Processing Platforms. Computer Security – ESORICS 2012, LNCS, Springer, 2012, pp. 716-733. [doi:10.1007/978-3-642-33167-1_41](https://doi.org/10.1007/978-3-642-33167-1_41). Evaluates PBKDF2 against password guessing on GPU and FPGA clusters: the kind of parallel hardware behind this lab's warning that a GPU parallelises compute-hard PBKDF2 cheaply.
+- **scrypt.** C. Percival, S. Josefsson. The scrypt Password-Based Key Derivation Function. RFC 7914, 2016. [doi:10.17487/RFC7914](https://doi.org/10.17487/RFC7914). The published scrypt specification and test vectors.
+- **scrypt's memory-hardness proof.** Joël Alwen, Binyi Chen, Krzysztof Pietrzak, Leonid Reyzin, Stefano Tessaro. Scrypt Is Maximally Memory-Hard. Advances in Cryptology – EUROCRYPT 2017, LNCS, Springer, 2017, pp. 33-62. [doi:10.1007/978-3-319-56617-7_2](https://doi.org/10.1007/978-3-319-56617-7_2). Proves that scrypt is maximally memory-hard: the research result behind the memory-hard label this lab gives scrypt, whose nominal memory per guess this lab shows as 128 · N · r bytes.
+- **Argon2.** Alex Biryukov, Daniel Dinu, Dmitry Khovratovich, Simon Josefsson. Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications. RFC 9106, 2021. [doi:10.17487/RFC9106](https://doi.org/10.17487/RFC9106). The published Argon2 specification and recommended profiles.
+- **Time–memory trade-off attacks.** Alex Biryukov, Dmitry Khovratovich. Tradeoff Cryptanalysis of Memory-Hard Functions. Advances in Cryptology – ASIACRYPT 2015, LNCS, Springer, 2015, pp. 633-657. [doi:10.1007/978-3-662-48800-3_26](https://doi.org/10.1007/978-3-662-48800-3_26). Cryptanalysis of memory-hard password-hashing functions by time–memory trade-offs, in which an attacker keeps less memory and pays in extra computation: the attacks that this lab's RAM-wall rig says it does not model.
+- **Unrecoverability of the stored record.** Charles Dodd, Pooya Farshim, Siamak F. Shahandashti, Karl Southern. Multi-Instance Unrecoverability of iMHF-Based Password Hashing. Computer Security – ESORICS 2026, LNCS, Springer, 2026, pp. 44-64. [doi:10.1007/978-3-032-38708-0_3](https://doi.org/10.1007/978-3-032-38708-0_3). The paper behind the record-design exercise, which illustrates its motivation: evaluation hardness alone does not establish password unrecoverability when a construction leaks information about its input. The exercise does not implement the paper's multi-instance bounds.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/)
+- [Bcrypt Forge](https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/)
+- [Phantom Vault](https://systemslibrarian.github.io/crypto-lab-phantom-vault/)
+- [Shadow Vault](https://systemslibrarian.github.io/crypto-lab-shadow-vault/)
+- [MAC Race](https://systemslibrarian.github.io/crypto-lab-mac-race/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
-## Further reading
-
-<!-- BEGIN GENERATED FURTHER READING -->
-
-- **HKDF.** Hugo Krawczyk, Pasi Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). The extract-and-expand KDF specification for key material.
-- **PBKDF2.** K. Moriarty (editor), B. Kaliski, A. Rusch. PKCS #5: Password-Based Cryptography Specification Version 2.1. RFC 8018, 2017. [doi:10.17487/RFC8018](https://doi.org/10.17487/RFC8018). The password-based cryptography specification containing PBKDF2.
-- **scrypt.** C. Percival, S. Josefsson. The scrypt Password-Based Key Derivation Function. RFC 7914, 2016. [doi:10.17487/RFC7914](https://doi.org/10.17487/RFC7914). The published scrypt specification and test vectors.
-- **Argon2.** Alex Biryukov, Daniel Dinu, Dmitry Khovratovich, Simon Josefsson. Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications. RFC 9106, 2021. [doi:10.17487/RFC9106](https://doi.org/10.17487/RFC9106). The published Argon2 specification and recommended profiles.
-
-<!-- END GENERATED FURTHER READING -->
-
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
