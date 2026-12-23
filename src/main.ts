@@ -27,7 +27,15 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       <p class="cl-hero-why-text">Password storage needs both a suitable KDF and a sound record design. Memory-hard scrypt and Argon2id make full evaluations costly, but a leaked password or cheap hash can let an attacker bypass that work. HKDF has no password slow-down knob.</p>
     </aside>
   </header>
-  <section class="intro" aria-label="What this demo teaches">
+  <nav class="exhibit-strip" aria-label="Exhibits">
+    <ol role="list">
+      <li><a class="exhibit-strip-item" href="#intro"><span class="exhibit-strip-num" aria-hidden="true">01</span> What this demo teaches</a></li>
+      <li><a class="exhibit-strip-item" href="#bench-form"><span class="exhibit-strip-num" aria-hidden="true">02</span> Four-KDF benchmark</a></li>
+      <li><a class="exhibit-strip-item" href="#results"><span class="exhibit-strip-num" aria-hidden="true">03</span> Benchmark results</a></li>
+      <li><a class="exhibit-strip-item" href="#record-design"><span class="exhibit-strip-num" aria-hidden="true">04</span> Record-design exercise</a></li>
+    </ol>
+  </nav>
+  <section class="intro" id="intro" aria-label="What this demo teaches">
     <p class="intro-lead">
       A <dfn>key derivation function (KDF)</dfn> turns a password (or other secret)
       into cryptographic key material. This arena races four of them so you can
@@ -156,17 +164,6 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
            tabindex="-1" aria-label="Benchmark results">${renderPlaceholder()}</section>
   ${renderRecordWorkshop()}
 </main>
-<footer>
-  Part of <a href="https://systemslibrarian.github.io/crypto-lab/" rel="noopener">crypto-lab</a> ·
-  <a href="https://github.com/systemslibrarian/crypto-lab-kdf-arena" rel="noopener">Source</a>
-  <br />
-  Related demos:
-  <a href="https://systemslibrarian.github.io/crypto-lab-kdf-chain/" rel="noopener">crypto-lab-kdf-chain</a> ·
-  <a href="https://systemslibrarian.github.io/crypto-lab-bcrypt-forge/" rel="noopener">crypto-lab-bcrypt-forge</a> ·
-  <a href="https://systemslibrarian.github.io/crypto-lab-phantom-vault/" rel="noopener">crypto-lab-phantom-vault</a> ·
-  <a href="https://systemslibrarian.github.io/crypto-lab-shadow-vault/" rel="noopener">crypto-lab-shadow-vault</a> ·
-  <a href="https://systemslibrarian.github.io/crypto-lab-mac-race/" rel="noopener">crypto-lab-mac-race</a>
-</footer>
 `;
 
 function setupBenchmark(): void {
@@ -286,3 +283,26 @@ function setupPresets(): void {
 setupBenchmark();
 setupPresets();
 wireRecordWorkshop();
+
+// The exhibit strip: a jump link to every exhibit. The link of the part being
+// read is marked aria-current, which underlines it in the accent.
+function setupExhibitStrip(): void {
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('nav.exhibit-strip a.exhibit-strip-item')];
+  const targets = links.map((link) => document.getElementById(link.hash.slice(1)));
+  const markCurrent = (): void => {
+    // A part is current from the moment its top reaches the line just under
+    // the sticky top bar. Above the first exhibit no part is marked.
+    let current = -1;
+    targets.forEach((target, i) => {
+      if (target && target.getBoundingClientRect().top <= 100) current = i;
+    });
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  markCurrent();
+  window.addEventListener('scroll', markCurrent, { passive: true });
+}
+
+setupExhibitStrip();
