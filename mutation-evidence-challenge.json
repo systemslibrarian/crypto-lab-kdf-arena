@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T01:44:09.195Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "db1f7c35fd9a6e96aeb54f95b760744bae0d79c4744d2a7730c3b71ba8193355",
+  "baselineArtifactSha256": "8f16e07b2a7bcb0c377c959bd9449350606a87082f1172f6b70fb750bc31efa6",
+  "restoredArtifactSha256": "8f16e07b2a7bcb0c377c959bd9449350606a87082f1172f6b70fb750bc31efa6",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "91410a058fd91450ec2b054065b1d5f791b03da12508a6868733f9139410bfc9",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/choose-the-cost.ts",
+      "artifactSha256": "c0652c2e8d7b1e67c9cfc0da50044ca7f6af95f4080cbc65448f960f79fb6764",
+      "failedTest": "is won in fresh games by staying within both limits, and never when only the time counts"
+    },
+    {
+      "name": "the next larger setting wins",
+      "file": "src/challenge/choose-the-cost.ts",
+      "artifactSha256": "1ca11a4cb990068aa7f41bb14f6755598293f0dcba0b1da4330f451ab64cd2d0",
+      "failedTest": "reproduces every setting that was calculated by hand, with the functions of the benchmark"
+    },
+    {
+      "name": "the lanes do not matter",
+      "file": "src/challenge/choose-the-cost.ts",
+      "artifactSha256": "048fdec523f25eda6805b5d478e884f88634bccf3527a340273bfba69855d0d3",
+      "failedTest": "reproduces every setting that was calculated by hand, with the functions of the benchmark"
+    },
+    {
+      "name": "half a step for PBKDF2",
+      "file": "src/challenge/choose-the-cost.ts",
+      "artifactSha256": "81081b82ae17e81def50365f1322f698e3e04bf6c23e2948bd9ff080d9b51740",
+      "failedTest": "reproduces every setting that was calculated by hand, with the functions of the benchmark"
+    }
+  ],
+  "allKilled": true
+}

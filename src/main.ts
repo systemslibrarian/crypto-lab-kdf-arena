@@ -1,5 +1,6 @@
 import './style.css';
 import { runAll, type RunOptions } from './bench.ts';
+import { mountKdfArenaChallenge } from './student-challenge.ts';
 import { renderRecordWorkshop, wireRecordWorkshop } from './record-design-ui.ts';
 import {
   renderResults,
@@ -33,6 +34,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       <li><a class="exhibit-strip-item" href="#bench-form"><span class="exhibit-strip-num" aria-hidden="true">02</span> Four-KDF benchmark</a></li>
       <li><a class="exhibit-strip-item" href="#results"><span class="exhibit-strip-num" aria-hidden="true">03</span> Benchmark results</a></li>
       <li><a class="exhibit-strip-item" href="#record-design"><span class="exhibit-strip-num" aria-hidden="true">04</span> Record-design exercise</a></li>
+      <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">05</span> Challenge</a></li>
     </ol>
   </nav>
   <section class="intro" id="intro" aria-label="What this demo teaches">
@@ -163,6 +165,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <section class="results" id="results" aria-live="polite" aria-busy="false"
            tabindex="-1" aria-label="Benchmark results">${renderPlaceholder()}</section>
   ${renderRecordWorkshop()}
+  <section id="challenge"></section>
 </main>
 `;
 
@@ -283,6 +286,7 @@ function setupPresets(): void {
 setupBenchmark();
 setupPresets();
 wireRecordWorkshop();
+mountKdfArenaChallenge(document.querySelector<HTMLElement>('#challenge')!);
 
 // The exhibit strip: a jump link to every exhibit. The link of the part being
 // read is marked aria-current, which underlines it in the accent.

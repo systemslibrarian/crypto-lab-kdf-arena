@@ -1409,6 +1409,46 @@ button.run-btn:focus-visible {
   }
 }
 
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 2rem 0; border: 1px solid var(--accent); background: var(--code-bg); }
+.cl-hero + .challenge-callout a { color: var(--accent); font-weight: 700; }
+#challenge {
+  --student-accent: var(--accent);
+  --student-accent-hover: #d3a6ff;
+  --student-accent-ink: var(--on-accent);
+  --student-bg: var(--bg);
+  --student-bg-raised: #282a34;
+  --student-surface: var(--code-bg);
+  --student-surface-2: #282a34;
+  --student-surface-3: #313440;
+  --student-border: var(--border-strong);
+  --student-border-strong: #8d8f98;
+  --student-text: var(--text-h);
+  --student-text-dim: #d1d5db;
+  --student-text-muted: #aab0bb;
+  --student-neutral: #aab0bb;
+  --student-neutral-bg: #282a34;
+  --student-ok: #4ade80;
+  --student-ok-bg: #12291c;
+  --student-ok-ink: var(--text-h);
+  --student-warning: var(--warn-fg);
+  --student-warning-bg: #2f2712;
+  --student-alarm: #fca5a5;
+  --student-alarm-bg: #3a1c20;
+  --student-alarm-ink: var(--text-h);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--code-bg);
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
+
 /* ── The end of the page: Further reading, Related demos, the verse ── */
 #further-reading,
 .related-demos,

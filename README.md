@@ -21,6 +21,7 @@ The live page opens with a plain-language framing of *what a KDF is* and *the co
 9. **Salt-uniqueness lesson** — an on-page callout explaining why the derived key changes each run, with a *Reuse salt across runs* toggle that reproduces identical keys to demonstrate the rainbow-table failure mode.
 10. **Jargon glossary** — collapsible in-page definitions for extract-and-expand, iterations/compute-hardness, memory-hardness, lanes/parallelism, and KiB.
 11. **Whole-record recovery exercise** — compare `F(p)`, the deliberately leaking `F(p) || p`, and `F(p) || H(p)` using six fixed synthetic strings. All three records really compute scrypt at creation. Recovery of the leaking records reads the password or tests cheap SHA-256 values without calling scrypt. Exact operation counts and expandable traces expose the difference between expensive creation and password protection.
+12. **Challenge** — write a Python program that finds the largest cost setting that each of eight login servers can afford.
 
 ## Expensive Computation and the Complete Record
 
@@ -77,6 +78,29 @@ npm install
 npm run dev
 ```
 
+## Challenge: Choose the Cost
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-kdf-arena/#challenge) lets students write and run Python in the page. It has one exercise, at beginner level.
+
+| The program receives | It must return |
+| --- | --- |
+| eight login servers, each with its password function, its memory, the logins at the same time, the time limit for one login and its speed | a list of eight whole numbers: the iterations for PBKDF2, N for scrypt, or the memory in KiB for Argon2id. Each must be the largest allowed setting that stays within both limits |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then runs the functions of the benchmark with the right setting and with the next larger one, and checks the memory and the work that they report. The speed of a server is part of the scenario, because a clock gives another result on every device.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It works out the largest setting for the time and for the memory, and takes the smaller one. |
+| The starter, which answers `1000` for every server | none | The settings of the servers differ. |
+| A program that only looks at the time | none | In every game the memory decides for at least one scrypt and one Argon2id server. |
+| The best guess without the facts | almost none | In a test of 3,000 games no list of answers came twice. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The Bcrypt Forge lab has a Challenge about stolen password records. Here the student is the defender.
+
+The rules of the game are in `src/challenge/choose-the-cost.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `kdf-arena-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ## Accessibility & Testing
 
 **Crypto correctness.** `npm test` runs a [Vitest](https://vitest.dev) suite
@@ -116,6 +140,13 @@ presets — driven to its end state and checked to also say *why*. Timings are
 asserted as orderings and ratios, never absolute thresholds, so the suite is not
 machine-dependent.
 
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 15 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
+
 KDF Arena is also built to a WCAG 2.1 AA standard and verified by an automated
 audit harness (`audit/run.mjs`) that drives the real page in Chromium:
 
@@ -134,7 +165,7 @@ benchmark), an `aria-live` results region with `aria-busy`, 44px touch targets, 
 
 ```sh
 npm install
-npm test                          # RFC known-answer + property tests (Vitest)
+npm test                          # Python kit tests, RFC known-answer + property tests (Vitest)
 npx playwright install chromium   # one-time, for the browser gates / audit
 npm run test:e2e                  # claims + WCAG A/AA gates (the CI gate)
 npm run test:a11y                 # WCAG A/AA gate alone (axe-core, both themes)

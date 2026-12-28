@@ -92,7 +92,8 @@ async function screenReaderChecks(page) {
   await want('h1 "KDF Arena"', page.getByRole('heading', { level: 1, name: 'KDF Arena' }), 1);
   await want('h2 "Results"', page.getByRole('heading', { level: 2, name: 'Results' }), 1);
   await want('h2 "Defender cost: wall-clock time"', page.getByRole('heading', { level: 2, name: 'Defender cost: wall-clock time' }), 1);
-  await want('4 KDF h3 headings', page.getByRole('heading', { level: 3 }), 4);
+  // The Challenge panel has its own headings, so this counts the headings of the results only.
+  await want('4 KDF h3 headings', page.locator('#results').getByRole('heading', { level: 3 }), 4);
   await want('Run button has accessible name', page.getByRole('button', { name: 'Run Benchmark' }), 1);
   // The theme toggle was removed fleet-wide: the page pins dark before first
   // paint and CSS hides any in-page toggle a lab still ships, so no

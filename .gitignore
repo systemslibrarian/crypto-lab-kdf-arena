@@ -32,3 +32,4 @@ test-results
 *.sln
 *.sw?
 chat.md
+__pycache__/

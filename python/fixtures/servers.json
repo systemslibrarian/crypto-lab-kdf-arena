@@ -1,0 +1,45 @@
+{
+ "about": "Servers with settings worked out by hand. PBKDF2: RFC 8018, the work is the number of iterations. scrypt: RFC 7914, sections 5 and 6, a table of N entries of 128 * r bytes is filled once and then N entries are read; N is a power of two. Argon2id: RFC 9106, section 3.2, the memory is rounded down to a multiple of 4 * p KiB and every pass goes through all of it. The page and the kit both have to reproduce them.",
+ "cases": [
+  {
+   "why": "PBKDF2 needs almost no memory, so only the time counts: 300 iterations in 1 ms, 25 ms, 7500 iterations, rounded down to 7000.",
+   "case": {"kdf": "PBKDF2-SHA256", "ram_kib": 256, "logins_at_once": 8, "time_ms": 25, "speed": 300},
+   "answer": 7000
+  },
+  {
+   "why": "scrypt, r = 8: each step of N needs 1 KiB. Memory: 2048 / 4 = 512 KiB, N up to 512. Time: 40 * 60 = 2400 KiB of work, half of it for the table, N up to 1200. The memory decides, and 512 fits exactly.",
+   "case": {"kdf": "scrypt", "ram_kib": 2048, "logins_at_once": 4, "time_ms": 60, "speed": 40, "r": 8},
+   "answer": 512
+  },
+  {
+   "why": "scrypt, r = 16: each step of N needs 2 KiB. Memory: 3072 / 2 = 1536 KiB, N up to 768. Time: 20 * 30 = 600 KiB of work, 300 KiB for the table, N up to 150, and the next power of two below is 128.",
+   "case": {"kdf": "scrypt", "ram_kib": 3072, "logins_at_once": 2, "time_ms": 30, "speed": 20, "r": 16},
+   "answer": 128
+  },
+  {
+   "why": "scrypt, r = 4: each step of N needs half a KiB. Memory: 1024 / 8 = 128 KiB, N up to 256. Time: 50 * 50 = 2500, 1250 KiB for the table, N up to 2500.",
+   "case": {"kdf": "scrypt", "ram_kib": 1024, "logins_at_once": 8, "time_ms": 50, "speed": 50, "r": 4},
+   "answer": 256
+  },
+  {
+   "why": "Argon2id with one pass: memory 1000 / 3 = 333.3 KiB, time 30 * 20 = 600 KiB. The memory decides. With 4 lanes the setting is a multiple of 16: 320.",
+   "case": {"kdf": "Argon2id", "ram_kib": 1000, "logins_at_once": 3, "time_ms": 20, "speed": 30, "passes": 1, "lanes": 4},
+   "answer": 320
+  },
+  {
+   "why": "Argon2id with three passes: time 25 * 40 = 1000 KiB of work, 333.3 KiB in each pass. Memory 4096 / 2 = 2048 KiB. The time decides. With one lane the setting is a multiple of 4: 332.",
+   "case": {"kdf": "Argon2id", "ram_kib": 4096, "logins_at_once": 2, "time_ms": 40, "speed": 25, "passes": 3, "lanes": 1},
+   "answer": 332
+  },
+  {
+   "why": "Argon2id with two lanes: both limits are 400 KiB, and 400 is a multiple of 8.",
+   "case": {"kdf": "Argon2id", "ram_kib": 2000, "logins_at_once": 5, "time_ms": 50, "speed": 16, "passes": 2, "lanes": 2},
+   "answer": 400
+  },
+  {
+   "why": "One login more would halve N: 1536 / 6 = 256 KiB fits exactly for r = 8.",
+   "case": {"kdf": "scrypt", "ram_kib": 1536, "logins_at_once": 6, "time_ms": 30, "speed": 60, "r": 8},
+   "answer": 256
+  }
+ ]
+}
