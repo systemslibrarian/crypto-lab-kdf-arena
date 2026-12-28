@@ -6,7 +6,7 @@ import { createChooseTheCostGame } from './challenge/choose-the-cost';
 export function mountKdfArenaChallenge(panel: HTMLElement): void {
   mountScenarioPanel(panel, {
     lab: 'kdf-arena',
-    level: 'Beginner',
+    level: 'Intermediate',
     goal: 'Find the largest cost setting that each login server can afford, within its memory and its time.',
     intro:
       'The benchmark above showed what one setting costs. A real server has the opposite question: it has a fixed amount of memory and a login must not take too long, so how strong can the setting be? Every game has eight servers with different limits and one of three password functions. You write the rule that finds the setting, and then the lab runs its own functions and shows which setting is the largest one that fits.',

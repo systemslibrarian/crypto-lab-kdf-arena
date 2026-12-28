@@ -80,7 +80,7 @@ npm run dev
 
 ## Challenge: Choose the Cost
 
-The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-kdf-arena/#challenge) lets students write and run Python in the page. It has one exercise, at beginner level.
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-kdf-arena/#challenge) lets students write and run Python in the page. It has one exercise, at intermediate level.
 
 | The program receives | It must return |
 | --- | --- |
