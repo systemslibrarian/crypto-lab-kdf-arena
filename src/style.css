@@ -185,6 +185,15 @@ code {
   color: var(--text-h);
 }
 
+/* The game record and worked solution have their own boxes, so their code needs no chip. */
+#challenge .student-query code,
+#challenge pre code {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+
 /* ── Layout ── */
 /* One content column for the exhibits (#app) and the end of the page:
    Further reading, Related demos and the scripture footer. */
